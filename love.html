@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chamu's Adventure 🎮❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --p1: #ff4d6d;
+            --p2: #7209b7;
+            --bg: #0b090a;
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: white; overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* Screen Transitions */
+        .screen {
+            position: absolute;
+            width: 100%; height: 100%;
+            display: none; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center; padding: 20px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { font-family: 'Fredoka One', cursive; font-size: 2.5rem; margin-bottom: 20px; }
+        
+        .btn {
+            padding: 15px 40px; font-size: 1.2rem; font-weight: bold;
+            border: none; border-radius: 50px; cursor: pointer;
+            margin: 10px; transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-next { background: var(--p1); color: white; }
+        .btn-alt { background: white; color: black; }
+
+        /* Level 1: Runaway */
+        #no-btn-1 { position: relative; transition: 0.1s; }
+
+        /* Level 2: Shake */
+        .shake-effect { animation: shake 0.2s infinite; }
+        @keyframes shake {
+            0% { transform: translate(2px, 2px); }
+            50% { transform: translate(-2px, -2px); }
+        }
+
+        /* Level 3: Glitch */
+        .glitch-text {
+            color: lime; font-family: monospace; font-size: 1.5rem;
+            text-shadow: 0 0 10px lime;
+        }
+
+        .particle {
+            position: absolute; pointer-events: none; z-index: 100;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="screen active" id="lvl1">
+        <h1>LEVEL 1: The Questionnaire 📝</h1>
+        <p>Are you the most beautiful girl in Sri Lanka?</p>
+        <div>
+            <button class="btn btn-next" onclick="nextLevel(2)">Obviously YES! 😍</button>
+            <button class="btn btn-alt" id="no-btn-1" onmouseover="dodge()">No... 🙄</button>
+        </div>
+    </div>
+
+    <div class="screen" id="lvl2">
+        <h1 id="h2">LEVEL 2: Security Verification 🛡️</h1>
+        <p>To proceed, solve this very hard math problem:</p>
+        <h2 style="font-size: 4rem;">1 + 1 = ?</h2>
+        <div class="grid">
+            <button class="btn btn-alt" onclick="wrongMath(this)">11</button>
+            <button class="btn btn-next" onclick="nextLevel(3)">A House & 2 Kids ❤️</button>
+            <button class="btn btn-alt" onclick="wrongMath(this)">Window</button>
+        </div>
+    </div>
+
+    <div class="screen" id="lvl3">
+        <h1 class="glitch-text">SYSTEM ERROR: LOVE_OVERLOAD_404</h1>
+        <p>The website is breaking because I love you too much!</p>
+        <p>Quick! Click the "Repair" button below to save our relationship!</p>
+        <button class="btn btn-next" id="repair-btn" onclick="nextLevel(4)">REPAIR HEART ❤️</button>
+        <div id="glitch-box"></div>
+    </div>
+
+    <div class="screen" id="lvl4">
+        <h1>FINAL LEVEL: The Agreement 🤝</h1>
+        <p>You have survived the chaos. Final question...</p>
+        <h2>Will you let me buy you food today? 🍟</h2>
+        <div style="display: flex; flex-direction: column;">
+            <button class="btn btn-next" style="font-size: 2rem;" onclick="finalWin()">YES, FEED ME!</button>
+            <button class="btn btn-alt" onmouseover="changeToYes(this)">I'm on a diet (Lie)</button>
+        </div>
+    </div>
+
+    <div class="screen" id="final">
+        <h1 style="font-size: 4rem;">VICTORY! 🏆</h1>
+        <p style="font-size: 1.5rem;">You just signed a lifetime contract of being my Chamu.</p>
+        <p>No cancellations. No refunds. Forever yours. ❤️</p>
+        <div style="font-size: 5rem;">🍟💍🌹🍔</div>
+    </div>
+
+    <script>
+        function nextLevel(lvl) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('lvl' + lvl).classList.add('active');
+            
+            if(lvl === 3) {
+                startGlitch();
+            } else if(lvl === 4) {
+                document.body.style.background = "#1e1e1e";
+            }
+        }
+
+        // Level 1: Dodge
+        function dodge() {
+            const btn = document.getElementById('no-btn-1');
+            btn.style.left = Math.random() * 300 - 150 + 'px';
+            btn.style.top = Math.random() * 300 - 150 + 'px';
+            btn.innerText = "Error 404";
+        }
+
+        // Level 2: Wrong Math
+        function wrongMath(btn) {
+            document.getElementById('h2').innerText = "WRONG! Try being more romantic! 😂";
+            document.body.classList.add('shake-effect');
+            setTimeout(() => document.body.classList.remove('shake-effect'), 500);
+            btn.style.display = 'none';
+        }
+
+        // Level 3: Glitch logic
+        function startGlitch() {
+            const container = document.getElementById('glitch-box');
+            setInterval(() => {
+                if(!document.getElementById('lvl3').classList.contains('active')) return;
+                const d = document.createElement('div');
+                d.className = 'particle';
+                d.style.left = Math.random() * 100 + 'vw';
+                d.style.top = Math.random() * 100 + 'vh';
+                d.style.color = 'red';
+                d.innerText = '⚠️ ERROR';
+                document.body.appendChild(d);
+                setTimeout(() => d.remove(), 1000);
+            }, 100);
+        }
+
+        // Level 4: Change "Diet" to "Yes"
+        function changeToYes(btn) {
+            btn.innerText = "Actually, I want Pizza! 🍕";
+            btn.style.background = "#00ff88";
+            btn.onclick = finalWin;
+        }
+
+        function finalWin() {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('final').classList.add('active');
+            document.body.style.background = "#ff4d6d";
+            
+            // Final Explosion
+            setInterval(() => {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.innerHTML = ['❤️', '✨', '🔥', '💃'][Math.floor(Math.random()*4)];
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.top = '100vh';
+                p.style.fontSize = '2rem';
+                p.style.transition = '3s';
+                document.body.appendChild(p);
+                setTimeout(() => {
+                    p.style.transform = `translateY(-110vh) rotate(${Math.random()*360}deg)`;
+                }, 10);
+                setTimeout(() => p.remove(), 3000);
+            }, 50);
+        }
+    </script>
+</body>
+</html>
